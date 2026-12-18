@@ -24,9 +24,15 @@ def main():
     try:
         engine = get_engine(args.engine)
         emails = json.loads((ROOT / "data/sample_emails.json").read_text(encoding="utf-8"))
-        items = [{**e, "triage": safe_triage(engine, e)} for e in emails]
+        print(f"Sorting {len(emails)} sample emails with {engine.name}...\n", flush=True)
+        items = []
+        for n, e in enumerate(emails, 1):
+            t = safe_triage(engine, e)
+            items.append({**e, "triage": t})
+            print(f"[{n:>2}/{len(emails)}] {t['category']:<11} {e['subject'][:60]}", flush=True)
     except EngineSetupError as err:
         sys.exit(f"Error: {err}")
+    print()
 
     report = evaluate(items)
     result = {
