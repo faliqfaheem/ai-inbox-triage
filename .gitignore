@@ -1,0 +1,25 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+*.apps.googleusercontent.com.json
+token.json
+
+# Your real email (written by run_gmail.py)
+web/gmail_results.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

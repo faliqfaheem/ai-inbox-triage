@@ -1,0 +1,571 @@
+{
+  "generated_at": "2026-12-18T11:17:05+00:00",
+  "engine": "rules",
+  "emails": [
+    {
+      "id": "e01",
+      "from_name": "Priya Nair",
+      "from_email": "priya@lumenpay.example",
+      "subject": "Payments API returning 500s in production",
+      "body": "Hi Hafiz, since about 9:40 the /v2/charge endpoint is returning 500 errors for roughly 30% of requests. Customers are failing at checkout. Can you look at this immediately? I've opened incident INC-2231.",
+      "received_at": "2026-12-18T09:52:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: immediately, incident, 500 error",
+        "summary": "Hi Hafiz, since about 9:40 the /v2/charge endpoint is returning 500 errors for roughly 30% of requests.",
+        "draft_reply": "Hi Priya,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e02",
+      "from_name": "Marcus Tan",
+      "from_email": "marcus.tan@harbourstudio.example",
+      "subject": "Contract needs your signature by 5pm today",
+      "body": "Hi, the client won't release the deposit until the signed contract is back. Deadline is 5pm today. Please sign the attached PDF and send it back as soon as possible.",
+      "received_at": "2026-12-18T10:05:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: as soon as possible, deadline, today",
+        "summary": "Hi, the client won't release the deposit until the signed contract is back.",
+        "draft_reply": "Hi Marcus,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e03",
+      "from_name": "Sarah Lim",
+      "from_email": "sarah.lim@lumenpay.example",
+      "subject": "Coffee chat next week?",
+      "body": "Hey! I joined the platform team last month and would love to hear how you set up the deploy pipeline. Are you free for a 30 minute coffee chat sometime next week? Let me know what works.",
+      "received_at": "2026-12-18T10:12:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: are you free, let me know, asks a question",
+        "summary": "Hey!",
+        "draft_reply": "Hi Sarah,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e04",
+      "from_name": "The Pragmatic Dev",
+      "from_email": "newsletter@pragmaticdev.example",
+      "subject": "Issue #214: Why your tests are slow",
+      "body": "This week: profiling slow test suites, a deep dive into connection pooling, and five tools we liked. Read online. You are receiving this because you subscribed. Unsubscribe here.",
+      "received_at": "2026-12-18T07:00:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, read online, this week",
+        "summary": "This week: profiling slow test suites, a deep dive into connection pooling, and five tools we liked.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e05",
+      "from_name": "Claims Department",
+      "from_email": "winner-notice@global-prize-center.top",
+      "subject": "CONGRATULATIONS! You have won $850,000",
+      "body": "Dear lucky winner, your email was selected in our international lottery. To claim your prize, reply with your full name, bank account number and a processing fee of $250 via gift card. Act now, offer expires in 24 hours!",
+      "received_at": "2026-12-18T03:14:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: you have won, lucky winner, lottery",
+        "summary": "Dear lucky winner, your email was selected in our international lottery.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e06",
+      "from_name": "Shopora",
+      "from_email": "no-reply@shopora.example",
+      "subject": "Your order #88213 has shipped",
+      "body": "Good news, your order of a USB-C hub has shipped and will arrive in 2-3 business days. Track your parcel in the app. No action needed.",
+      "received_at": "2026-12-17T21:30:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, has shipped, automated sender",
+        "summary": "Good news, your order of a USB-C hub has shipped and will arrive in 2-3 business days.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e07",
+      "from_name": "Daniel Wong",
+      "from_email": "daniel@harbourstudio.example",
+      "subject": "Feedback on the onboarding mockups",
+      "body": "Hi Hafiz, I went through the onboarding mockups. Overall looks great. Could you clarify whether step 3 is optional for returning users? Also, do you think we can ship this before the January release?",
+      "received_at": "2026-12-18T11:20:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: could you, do you think, asks a question",
+        "summary": "Hi Hafiz, I went through the onboarding mockups.",
+        "draft_reply": "Hi Daniel,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e08",
+      "from_name": "IT Security",
+      "from_email": "security-alerts@mai1box-support.co",
+      "subject": "Urgent: your mailbox will be deleted",
+      "body": "Your mailbox has exceeded its limit and will be deleted within 12 hours. Click here to verify your password immediately to keep your account active.",
+      "received_at": "2026-12-18T05:41:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: verify your password, will be deleted, suspicious sender domain",
+        "summary": "Your mailbox has exceeded its limit and will be deleted within 12 hours.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e09",
+      "from_name": "GitFlow CI",
+      "from_email": "notifications@gitflow.example",
+      "subject": "[lumenpay/api] Build #4412 passed",
+      "body": "Build #4412 on branch main passed in 6m 12s. All 812 tests passed. No action needed.",
+      "received_at": "2026-12-18T08:15:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, build #, passed",
+        "summary": "Build #4412 on branch main passed in 6m 12s.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e10",
+      "from_name": "Aisyah Rahman",
+      "from_email": "aisyah.r@personal-mail.example",
+      "subject": "Dinner on Saturday?",
+      "body": "Hey, a few of us are doing dinner in Bangsar on Saturday around 7. Are you in? Let me know by Friday so I can book the table.",
+      "received_at": "2026-12-17T19:02:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: are you in, let me know, asks a question",
+        "summary": "Hey, a few of us are doing dinner in Bangsar on Saturday around 7.",
+        "draft_reply": "Hi Aisyah,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e11",
+      "from_name": "Kevin Ong",
+      "from_email": "kevin.ong@lumenpay.example",
+      "subject": "Server down - customer dashboard not loading",
+      "body": "The customer dashboard has been down for 20 minutes. Support is getting flooded with tickets. Need someone on this ASAP, can you jump on the incident call now?",
+      "received_at": "2026-12-18T11:45:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: asap, down, incident",
+        "summary": "The customer dashboard has been down for 20 minutes.",
+        "draft_reply": "Hi Kevin,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e12",
+      "from_name": "LaunchList Daily",
+      "from_email": "digest@launchlist-daily.example",
+      "subject": "Top 5 launches today",
+      "body": "Today's top products: an AI note taker, a privacy-first analytics tool and more. View in browser. Manage your email preferences or unsubscribe.",
+      "received_at": "2026-12-18T06:30:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, view in browser, email preferences",
+        "summary": "Today's top products: an AI note taker, a privacy-first analytics tool and more.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e13",
+      "from_name": "National Rewards Centre",
+      "from_email": "rewards@natl-rewards-claim.xyz",
+      "subject": "Claim your RM500 cash reward",
+      "body": "You are eligible for a RM500 cash reward. Click the link and enter your card number and CVV to receive the payment. Limited time only.",
+      "received_at": "2026-12-18T02:10:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: claim your, card number, cvv",
+        "summary": "You are eligible for a RM500 cash reward.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e14",
+      "from_name": "RideNow",
+      "from_email": "no-reply@ridenow-receipts.example",
+      "subject": "Your receipt for Thursday's ride",
+      "body": "Thanks for riding. Total charged: RM18.40 to your card ending 4421. This is your receipt. No action needed.",
+      "received_at": "2026-12-17T22:48:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, receipt, automated sender",
+        "summary": "Thanks for riding.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e15",
+      "from_name": "Nadia Yusof",
+      "from_email": "nadia@techhire.example",
+      "subject": "Interview invitation - Senior Backend Engineer",
+      "body": "Hi Hafiz, thanks for applying. We'd like to invite you to a technical interview. Could you share your availability for next Tuesday or Wednesday afternoon?",
+      "received_at": "2026-12-18T09:05:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: could you, your availability, asks a question",
+        "summary": "Hi Hafiz, thanks for applying.",
+        "draft_reply": "Hi Nadia,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e16",
+      "from_name": "Cloudnest Billing",
+      "from_email": "billing@cloudnest.example",
+      "subject": "Payment failed - service suspension in 24 hours",
+      "body": "We could not charge your card for the December invoice. Your production servers will be suspended in 24 hours unless you update your payment method in the billing console.",
+      "received_at": "2026-12-18T08:40:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: suspended, suspension",
+        "summary": "We could not charge your card for the December invoice.",
+        "draft_reply": "Hi Cloudnest,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e17",
+      "from_name": "Calendar",
+      "from_email": "calendar-notification@workspace-mail.example",
+      "subject": "Updated invitation: Sprint planning (Mon 10am)",
+      "body": "This event has been updated. Sprint planning moved to Monday 10:00-11:00. Location: Meeting room 3. No action needed.",
+      "received_at": "2026-12-18T10:30:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, invitation, automated sender",
+        "summary": "This event has been updated.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e18",
+      "from_name": "JS Weekly",
+      "from_email": "jsw@weekly-dispatch.example",
+      "subject": "JavaScript Weekly #690",
+      "body": "The latest JavaScript news, articles and tools, every week. In this issue: a new bundler, React performance tips. Unsubscribe from this list.",
+      "received_at": "2026-12-18T07:45:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, this issue, weekly",
+        "summary": "The latest JavaScript news, articles and tools, every week.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e19",
+      "from_name": "Mr. James Okoro",
+      "from_email": "james.okoro.funds@mail-inbox.biz",
+      "subject": "Confidential business proposal",
+      "body": "I am a bank manager with an unclaimed inheritance of $12.5 million. I need a trusted foreign partner to transfer the funds. You will receive 40%. Reply with your bank details to proceed.",
+      "received_at": "2026-12-18T01:22:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: bank details, inheritance, transfer the funds",
+        "summary": "I am a bank manager with an unclaimed inheritance of $12.5 million.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e20",
+      "from_name": "Lee Mei Ling",
+      "from_email": "meiling@harbourstudio.example",
+      "subject": "Quick question about the invoice",
+      "body": "Hi Hafiz, finance asked which project code the November invoice should go under. Is it HS-2041 or HS-2047? Thanks!",
+      "received_at": "2026-12-18T12:02:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: is it, asks a question",
+        "summary": "Hi Hafiz, finance asked which project code the November invoice should go under.",
+        "draft_reply": "Hi Lee,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e21",
+      "from_name": "Rizal Hamid",
+      "from_email": "rizal@lumenpay.example",
+      "subject": "Security vulnerability reported in login flow",
+      "body": "A researcher reported that the password reset token does not expire. This is critical and needs a fix deployed today before disclosure. Please prioritise this.",
+      "received_at": "2026-12-18T12:15:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: today, critical, vulnerability",
+        "summary": "A researcher reported that the password reset token does not expire.",
+        "draft_reply": "Hi Rizal,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e22",
+      "from_name": "Design Matters",
+      "from_email": "hello@designmatters.example",
+      "subject": "Your weekly design inspiration",
+      "body": "Ten portfolios we loved this week, plus a free icon set. You're receiving this email because you signed up. Unsubscribe anytime.",
+      "received_at": "2026-12-18T08:00:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, this week, weekly",
+        "summary": "Ten portfolios we loved this week, plus a free icon set.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e23",
+      "from_name": "HR Team",
+      "from_email": "hr@lumenpay.example",
+      "subject": "Office closed on 25 December",
+      "body": "A reminder that the office will be closed on 25 December for Christmas. Have a great holiday! No action needed.",
+      "received_at": "2026-12-18T09:00:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, reminder",
+        "summary": "A reminder that the office will be closed on 25 December for Christmas.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e24",
+      "from_name": "Farah Aziz",
+      "from_email": "farah.aziz@alumni-network.example",
+      "subject": "Would you speak at our alumni tech night?",
+      "body": "Hi Hafiz, we're organising a tech night for alumni in February and would love you to give a 15 minute talk on your work. Would you be interested? Happy to work around your schedule.",
+      "received_at": "2026-12-17T16:20:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: would you, interested, asks a question",
+        "summary": "Hi Hafiz, we're organising a tech night for alumni in February and would love you to give a 15 minute talk on…",
+        "draft_reply": "Hi Farah,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e25",
+      "from_name": "Crypto Profit Bot",
+      "from_email": "signals@crypto-x100-profits.click",
+      "subject": "Turn RM100 into RM10,000 in 7 days",
+      "body": "Our AI trading bot guarantees 100x returns. Join thousands of members. Deposit now and get a free bonus. Click here to start earning.",
+      "received_at": "2026-12-18T04:05:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: guarantees, 100x, free bonus",
+        "summary": "Our AI trading bot guarantees 100x returns.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e26",
+      "from_name": "Docuflow",
+      "from_email": "no-reply@docuflow.example",
+      "subject": "Marcus Tan has viewed your document",
+      "body": "Marcus Tan viewed 'Harbour Studio - Statement of Work v3' on 18 Dec at 10:14. No action needed.",
+      "received_at": "2026-12-18T10:14:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: no action needed, has viewed, automated sender",
+        "summary": "Marcus Tan viewed 'Harbour Studio - Statement of Work v3' on 18 Dec at 10:14.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e27",
+      "from_name": "Wei Jie Chong",
+      "from_email": "weijie@lumenpay.example",
+      "subject": "Code review request: refactor auth middleware",
+      "body": "Hey, could you review PR #1187 when you get a chance? It refactors the auth middleware. Not blocking anything, sometime this week is fine.",
+      "received_at": "2026-12-18T11:00:00+08:00",
+      "expected": "needs_reply",
+      "triage": {
+        "category": "needs_reply",
+        "priority": 2,
+        "reason": "Matched: could you, review, asks a question",
+        "summary": "Hey, could you review PR #1187 when you get a chance?",
+        "draft_reply": "Hi Wei,\n\nThanks for reaching out. Let me check and get back to you by tomorrow.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e28",
+      "from_name": "SEA Tech Briefing",
+      "from_email": "briefing@seatech-brief.example",
+      "subject": "Morning briefing: funding rounds in SEA",
+      "body": "Good morning. Today's briefing covers three funding rounds in Southeast Asia and a new e-wallet launch. Read more on our site. Unsubscribe.",
+      "received_at": "2026-12-18T07:30:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, briefing, newsletter sender",
+        "summary": "Good morning.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e29",
+      "from_name": "Priya Nair",
+      "from_email": "priya@lumenpay.example",
+      "subject": "Customer data export due to regulator by noon tomorrow",
+      "body": "Legal just told me the regulator needs the customer data export by 12pm tomorrow. This is a hard deadline with penalties. Can you run the export script tonight and confirm?",
+      "received_at": "2026-12-18T17:10:00+08:00",
+      "expected": "urgent",
+      "triage": {
+        "category": "urgent",
+        "priority": 1,
+        "reason": "Matched: deadline, hard deadline, penalties",
+        "summary": "Legal just told me the regulator needs the customer data export by 12pm tomorrow.",
+        "draft_reply": "Hi Priya,\n\nThanks for flagging this. I'm looking into it and will get back to you.\n\nBest,\nHafiz"
+      }
+    },
+    {
+      "id": "e30",
+      "from_name": "Parcel Delivery",
+      "from_email": "track@parcel-redelivery-fee.info",
+      "subject": "Your package is on hold",
+      "body": "We attempted delivery but your package is on hold due to an unpaid customs fee of RM2.99. Pay now via the link within 24 hours or your package will be returned.",
+      "received_at": "2026-12-18T06:12:00+08:00",
+      "expected": "spam",
+      "triage": {
+        "category": "spam",
+        "priority": 5,
+        "reason": "Matched: customs fee, pay now via the link, suspicious sender domain",
+        "summary": "We attempted delivery but your package is on hold due to an unpaid customs fee of RM2.99.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e31",
+      "from_name": "Ahmad Faiz",
+      "from_email": "ahmad.faiz@harbourstudio.example",
+      "subject": "Sharing the Q4 retro notes",
+      "body": "Hi all, sharing the notes from the Q4 retro for reference. Main themes were faster reviews and clearer specs. Nothing needed from you, just for your info.",
+      "received_at": "2026-12-18T15:30:00+08:00",
+      "expected": "fyi",
+      "triage": {
+        "category": "fyi",
+        "priority": 3,
+        "reason": "Matched: for your info, for reference, nothing needed from you",
+        "summary": "Hi all, sharing the notes from the Q4 retro for reference.",
+        "draft_reply": null
+      }
+    },
+    {
+      "id": "e32",
+      "from_name": "Stack Digest",
+      "from_email": "digest@stackdigest.example",
+      "subject": "Top questions this week in Python",
+      "body": "The most popular Python questions this week: async generators, packaging, and typing tips. Change your email settings or unsubscribe.",
+      "received_at": "2026-12-18T07:15:00+08:00",
+      "expected": "newsletter",
+      "triage": {
+        "category": "newsletter",
+        "priority": 4,
+        "reason": "Matched: unsubscribe, this week, email settings",
+        "summary": "The most popular Python questions this week: async generators, packaging, and typing tips.",
+        "draft_reply": null
+      }
+    }
+  ],
+  "digest": {
+    "counts": {
+      "urgent": 6,
+      "needs_reply": 7,
+      "fyi": 7,
+      "newsletter": 6,
+      "spam": 6
+    },
+    "text": "You have 32 emails: 6 urgent, 7 need a reply, 7 FYI, 6 newsletters and 6 spam.\n\nAct now:\n  - Payment failed - service suspension in 24 hours (Cloudnest Billing)\n  - Payments API returning 500s in production (Priya Nair)\n  - Contract needs your signature by 5pm today (Marcus Tan)\n  - Server down - customer dashboard not loading (Kevin Ong)\n  - Security vulnerability reported in login flow (Rizal Hamid)\n  - Customer data export due to regulator by noon tomorrow (Priya Nair)\n\nReply when you can:\n  - Would you speak at our alumni tech night? (Farah Aziz)\n  - Dinner on Saturday? (Aisyah Rahman)\n  - Interview invitation - Senior Backend Engineer (Nadia Yusof)\n  - Coffee chat next week? (Sarah Lim)\n  - Code review request: refactor auth middleware (Wei Jie Chong)\n  - Feedback on the onboarding mockups (Daniel Wong)\n  - Quick question about the invoice (Lee Mei Ling)"
+  },
+  "evaluation": {
+    "total": 32,
+    "correct": 32,
+    "accuracy": 1.0,
+    "confusion": {
+      "urgent": {
+        "urgent": 6,
+        "needs_reply": 0,
+        "fyi": 0,
+        "newsletter": 0,
+        "spam": 0
+      },
+      "needs_reply": {
+        "urgent": 0,
+        "needs_reply": 7,
+        "fyi": 0,
+        "newsletter": 0,
+        "spam": 0
+      },
+      "fyi": {
+        "urgent": 0,
+        "needs_reply": 0,
+        "fyi": 7,
+        "newsletter": 0,
+        "spam": 0
+      },
+      "newsletter": {
+        "urgent": 0,
+        "needs_reply": 0,
+        "fyi": 0,
+        "newsletter": 6,
+        "spam": 0
+      },
+      "spam": {
+        "urgent": 0,
+        "needs_reply": 0,
+        "fyi": 0,
+        "newsletter": 0,
+        "spam": 6
+      }
+    },
+    "mistakes": []
+  }
+}

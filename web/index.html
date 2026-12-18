@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI inbox triage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0e10,#ececee);--muted:light-dark(#5b5f66,#9a9ea6);--rule:light-dark(#c7c9cd,#33363b);--pointer:#ff4f00;--soft:light-dark(#d9dbde,#2a2d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--pointer);outline-offset:2px}
+pre{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:36px 0 20px}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
+header p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+#run{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 26px;min-height:48px;font-weight:500}
+#run[disabled]{opacity:.5;cursor:default}
+#reset{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:0 18px;min-height:48px;margin-left:8px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.src{display:flex;gap:6px;margin-top:20px}
+.src a{color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center}
+.src a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.src a:focus-visible{outline:3px solid var(--pointer);outline-offset:2px}
+.scale{padding:8px 0 28px}
+.readout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.readout div{font-size:13px;color:var(--muted)}
+.readout b{display:block;font-size:clamp(26px,4vw,40px);font-weight:500;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.readout .u b{color:var(--pointer)}
+.bar{display:flex;height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.bar span{height:100%;width:0;transition:width .6s ease}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+main{padding-bottom:40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+#board{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#board.sorted{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1000px){#board.sorted{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#board.sorted{grid-template-columns:minmax(0,1fr)}}
+.lane h2{font-size:15px;font-weight:600;display:flex;justify-content:space-between;padding:4px 2px 8px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.lane.urgent h2{border-color:var(--pointer);color:var(--pointer)}
+.lane.spam .card{opacity:.6}
+.list{display:grid;gap:6px}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.card:hover{border-color:var(--muted)}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card .from{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px}
+.card .from span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .subj{display:block;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:break-word}
+.stamp{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap;opacity:0;transform:scale(1.6);transition:opacity .2s,transform .2s}
+.stamp.on{opacity:1;transform:none}
+.stamp.urgent{background:var(--pointer);border-color:var(--pointer);color:#fff}
+.stamp.needs_reply{background:var(--ink);color:var(--bg)}
+.stamp.fyi,.stamp.newsletter,.stamp.spam{color:var(--muted);border-color:var(--rule)}
+.stamp.spam{text-decoration:line-through}
+#inbox .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+@media(max-width:1000px){aside{position:static}}
+aside h3{font-size:22px;margin:6px 0 4px;overflow-wrap:anywhere}
+aside .meta{font-size:13px;color:var(--muted)}
+aside dl{margin:16px 0 0}
+aside dt{font-size:13px;color:var(--muted);margin-top:14px}
+aside dd{margin:2px 0 0}
+aside .body{font-size:15px;color:var(--muted);border-left:2px solid var(--rule);padding-left:12px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word}
+.draft{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font:inherit;font-size:15px;margin:4px 0 0}
+#copy{margin-top:8px;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px}
+.empty{color:var(--muted)}
+.results{background:var(--ink);color:var(--bg);padding:44px 0 56px}
+.results .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:860px){.results .wrap{grid-template-columns:minmax(0,1fr)}}
+.results h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.results pre{font:inherit;white-space:pre-wrap;margin:0;font-size:15px;opacity:.9}
+.acc{font-size:clamp(48px,7vw,72px);font-weight:500;line-height:1;color:var(--pointer);font-variant-numeric:tabular-nums}
+.results p{margin:10px 0 0;opacity:.8;max-width:60ch;font-size:15px}
+.matrix{border-collapse:collapse;margin-top:18px;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+.matrix th,.matrix td{padding:6px 4px;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.matrix th:first-child{text-align:left}
+.matrix td.hit{color:var(--pointer);font-weight:600}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>AI inbox triage</h1>
+        <p>An agent reads each email, decides how urgent it is, explains why and drafts a reply when one is needed. Then it writes you a daily summary.</p>
+      </div>
+      <div><button id="run" type="button">Run triage</button><button id="reset" type="button" hidden>Reset</button></div>
+    </div>
+    <nav class="src" aria-label="Inbox source"><a href="#" id="tab-sample">Sample inbox</a><a href="#gmail" id="tab-gmail">My Gmail</a></nav>
+    <p class="note"><span id="source"></span> <span id="engine"></span></p>
+  </div>
+</header>
+
+<section class="scale" aria-label="Inbox breakdown">
+  <div class="wrap">
+    <div class="readout" id="readout"></div>
+    <div class="bar" id="bar"></div>
+    <div class="ticks"><span>0</span><span id="total"></span></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap layout">
+    <div id="board"></div>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+</main>
+
+<section class="results" id="results" hidden>
+  <div class="wrap">
+    <div>
+      <h2>Daily digest</h2>
+      <pre id="digest"></pre>
+    </div>
+    <div id="accbox">
+      <h2>Accuracy check</h2>
+      <div class="acc" id="acc"></div>
+      <p id="accnote"></p>
+      <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const LABELS={urgent:'Act now',needs_reply:'Reply',fyi:'FYI',newsletter:'Newsletters',spam:'Spam'};
+const SHORT={urgent:'Urgent',needs_reply:'Reply',fyi:'FYI',newsletter:'News',spam:'Spam'};
+const CATS=Object.keys(LABELS);
+const SHADE={urgent:'var(--pointer)',needs_reply:'var(--ink)',fyi:'var(--muted)',newsletter:'var(--rule)',spam:'transparent'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const time=iso=>{const d=new Date(iso);return d.toLocaleString(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit'})};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let data=null,state={sorted:false,sel:null};
+
+function card(e,showStamp){
+  const c=e.triage.category;
+  return `<button type="button" class="card" data-id="${esc(e.id)}" aria-pressed="${state.sel===e.id}">
+    <span><span class="from"><span>${esc(e.from_name)}</span><span>${esc(time(e.received_at))}</span></span>
+    <span class="subj">${esc(e.subject)}</span></span>
+    ${showStamp===undefined?'':`<span class="stamp ${c}${showStamp?' on':''}">${SHORT[c]}</span>`}
+  </button>`;
+}
+
+function engineText(e){
+  if(e==='rules')return 'Engine: offline rules (add an API key to use AI).';
+  const name=e.startsWith('gemini')?'Google Gemini':e.startsWith('claude')?'Claude':e;
+  const fb=e.match(/\((\d+) fell back/);
+  return `Engine: ${name}.`+(fb?` ${fb[1]} email(s) used the offline rules because the AI was unavailable.`:'');
+}
+
+function drawScale(){
+  const counts={};for(const e of data.emails)counts[e.triage.category]=(counts[e.triage.category]||0)+1;for(const c of CATS)counts[c]??=0;
+  const n=data.emails.length;
+  $('readout').innerHTML=CATS.map(c=>`<div class="${c==='urgent'?'u':''}"><b>${state.sorted?counts[c]:'–'}</b>${innerWidth<600?SHORT[c]:LABELS[c]}</div>`).join('');
+  $('bar').innerHTML=CATS.map(c=>`<span style="background:${SHADE[c]};width:${state.sorted&&n?counts[c]/n*100:0}%"></span>`).join('');
+  $('total').textContent=`${n} emails`;
+}
+
+function drawInbox(){
+  const b=$('board');b.className='';
+  b.innerHTML=`<div class="lane" id="inbox"><h2><span>Inbox</span><span>${data.emails.length}</span></h2><div class="list">${data.emails.map(e=>card(e,false)).join('')}</div></div>`;
+}
+
+function drawBoard(){
+  const b=$('board');b.className='sorted';
+  b.innerHTML=CATS.map(c=>{
+    const list=data.emails.filter(e=>e.triage.category===c).sort((a,z)=>a.triage.priority-z.triage.priority||a.received_at.localeCompare(z.received_at));
+    return `<div class="lane ${c}"><h2><span>${LABELS[c]}</span><span>${list.length}</span></h2><div class="list">${list.map(e=>card(e)).join('')}</div></div>`;
+  }).join('');
+}
+
+function drawDetail(){
+  const e=data.emails.find(x=>x.id===state.sel);
+  if(!e){$('detail').innerHTML=`<p class="empty">${state.sorted?'Choose an email to see the agent\'s reasoning and draft reply.':'Press Run triage to sort the inbox.'}</p>`;return}
+  const t=e.triage;
+  $('detail').innerHTML=`<span class="stamp on ${t.category}">${LABELS[t.category]}</span>
+    <h3>${esc(e.subject)}</h3>
+    <div class="meta">${esc(e.from_name)} &lt;${esc(e.from_email)}&gt;</div>
+    <dl>
+      <dt>Summary</dt><dd>${esc(t.summary)}</dd>
+      <dt>Why this category</dt><dd>${esc(t.reason)}</dd>
+      <dt>Priority</dt><dd>${esc(t.priority)} of 5 (1 means act now)</dd>
+      <dt>Draft reply</dt><dd>${t.draft_reply?`<pre class="draft">${esc(t.draft_reply)}</pre><button id="copy" type="button">Copy draft</button>`:'<span class="empty">No reply needed.</span>'}</dd>
+      <dt>Original email</dt><dd class="body">${esc(e.body)}</dd>
+    </dl>`;
+}
+
+function drawResults(){
+  $('digest').textContent=data.digest.text;
+  const ev=data.evaluation;
+  $('accbox').hidden=!ev;
+  if(ev){
+    $('acc').textContent=`${Math.round(ev.accuracy*100)}%`;
+    $('accnote').textContent=`${ev.correct} of ${ev.total} emails matched their hand-written label. `+
+      (data.engine==='rules'
+        ?'The offline rule engine was written against these same sample emails, so this score is tuned to them, not a fair test. Run an AI engine on them for a real measure.'
+        :`${engineText(data.engine)} Scored against hand-labelled sample emails.`);
+    $('matrix').innerHTML=`<tr><th>Label ↓ / predicted →</th>${CATS.map(c=>`<th>${SHORT[c]}</th>`).join('')}</tr>`+
+      CATS.map(r=>`<tr><th>${SHORT[r]}</th>${CATS.map(c=>`<td class="${r===c&&ev.confusion[r][c]?'hit':''}">${ev.confusion[r][c]}</td>`).join('')}</tr>`).join('');
+  }
+  $('results').hidden=false;
+}
+
+function render(){
+  drawScale();
+  state.sorted?drawBoard():drawInbox();
+  drawDetail();
+  $('run').disabled=state.sorted;$('reset').hidden=!state.sorted;
+  if(state.sorted)drawResults();else $('results').hidden=true;
+}
+
+async function run(){
+  $('run').disabled=true;
+  const stamps=[...document.querySelectorAll('#inbox .stamp')];
+  if(!calm){for(const s of stamps){s.classList.add('on');await new Promise(r=>setTimeout(r,45))}await new Promise(r=>setTimeout(r,450))}
+  state.sorted=true;
+  if(!state.sel)state.sel=data.emails.find(e=>e.triage.category==='urgent')?.id??null;
+  render();
+}
+
+$('run').addEventListener('click',run);
+$('reset').addEventListener('click',()=>{state={sorted:false,sel:null};render()});
+$('board').addEventListener('click',ev=>{
+  const b=ev.target.closest('.card');if(!b||!state.sorted)return;
+  state.sel=b.dataset.id;render();
+  if(innerWidth<=1000)$('detail').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+});
+$('detail').addEventListener('click',async ev=>{
+  if(ev.target.id!=='copy')return;
+  const e=data.emails.find(x=>x.id===state.sel);
+  try{await navigator.clipboard.writeText(e.triage.draft_reply);ev.target.textContent='Copied'}catch{ev.target.textContent='Select the text to copy'}
+});
+
+
+let loads=0;
+function load(){
+  const gmail=location.hash==='#gmail',me=++loads;
+  for(const [id,on] of [['tab-gmail',gmail],['tab-sample',!gmail]])on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
+  $('results').hidden=true;$('readout').innerHTML='';$('bar').innerHTML='';$('detail').innerHTML='';
+  fetch(gmail?'gmail_results.json':'results.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    if(me!==loads)return;  // a newer tab switch is loading
+    data=d;
+    $('source').textContent=gmail
+      ?`Your Gmail: ${d.emails.length} emails, sorted ${new Date(d.generated_at).toLocaleString()}.`
+      :`Sample inbox: ${d.emails.length} fictional emails written for this demo.`;
+    $('engine').textContent=engineText(d.engine);
+    state={sorted:gmail,sel:null};render();
+  }).catch(()=>{
+    if(me!==loads)return;
+    data=null;$('source').textContent='';$('engine').textContent='';$('run').disabled=true;$('reset').hidden=true;
+    $('board').className='';
+    $('board').innerHTML=gmail
+      ?'<p class="empty">No Gmail results yet. In the project folder run <code>python run_gmail.py --dry-run</code>, then serve this folder with <code>python -m http.server 8000 --directory web</code> and reload.</p>'
+      :'<p class="empty">Could not load results.json. Run <code>python run_demo.py</code>, then serve this folder with <code>python -m http.server 8000 --directory web</code>.</p>';
+  });
+}
+addEventListener('hashchange',load);
+load();
+}
+</script>
+</body>
+</html>
